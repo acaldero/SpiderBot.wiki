@@ -1,6 +1,6 @@
 # SpiderBot
 
-Yo can download SpiderBot(1.60.007) through the official GitHub repository.
+Yo can download SpiderBot (1.60.007) through the official GitHub repository.
 
 . . After you download SpiderBot, with "tar zxvf SpiderBot.tar.gz" you can uncompress source code.  
 . . Then, "cd WebUtilities" and "make -f Makefile.linux"  
