@@ -1,5 +1,3 @@
-
-
 # SpiderBot
 
 Yo can download SpiderBot(1.60.007) through the official GitHub repository.
@@ -48,3 +46,64 @@ SpiderBot.tgz is a "pack" with several robots:
   - % wdir -url www.linux.org | grep http
 
     It will print all URLs that this site has.
+
+    warnings:
+       - fail to scan "mailto:" hrefs (1.60.004 fix it)
+
+
+* WCOPY
+
+  - % wcopy -url www.linux.org -skipel -makequery >& log1 &
+
+    It will make a mirror from www.linux.org, rewriting links for local browsing (-makerelative)  
+    skipping exclusion list (-skipel => exclusion list is a the-facto standard for
+    describing the paths inside a file called www.linux.org/robots.txt have to be exclude from the robot work). 
+    Also wcopy makes queries to cgi-bin storing its response (-makequery).
+    If you want to view the robot output, just type :
+
+    % tail -f log1
+
+    If you want to stop wcopy, you can use:
+
+    % /usr/sbin/fuser log1
+    log1:     2094c
+    
+    % kill -9 2094c
+	
+  - % wcopy -resume resume.www.linux.org -makerelative -skipel -makequery >& log1 &
+
+     It will resume wcopy from where it was stopped.  
+
+     warnings:
+       - AVOID that first url are redirect to a second url.
+         if second url is from other web-site, wcopy stop (if command line option '-allsite' is NOT present).
+         if second url is from same web-site, wcopy will
+         skiped check next urls must be from same path (if command line option '-allmachine' is NOT present)
+         (fix in next version)
+
+* MKLOCAL
+
+  - % mklocal -dir www.linux.org -skipbin
+
+     If you forgot "-makerelative" or don't know it was needed, don't warry
+     mklocal will rewrite links to offline browsing.
+
+     warning-log:
+         - be carefully, if you use "-makerelative" at wcopy and after
+           download, use mklocal at same mirror, some links 
+           are re-write bad.
+           (href=../www.here.linux => href=../www.here.linux/www.here.linux/)
+
+* SpiderBot
+
+  - % SpiderBot
+
+    SpiderBot is easy web download robot. 
+    I try to use curses in order to build menus, but I not sure that is what people may want.
+    Also, it has a simple command line option set. For example, execute:
+
+       % SpiderBot -url http://www.linux.com -maxbytes 1000000
+
+    and SpiderBot make a directory called "www.linux.com" and try to download
+    one megabyte from http://www.linux.com.
+
